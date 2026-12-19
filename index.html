@@ -3,544 +3,657 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>更年期健康教材APP</title>
+  <title>更年期健康守護站</title>
   <style>
     :root{
-      --bg:#f4f7fb; --card:#ffffff; --primary:#2f5f9b; --primary2:#4a86c5; --soft:#eaf2fb;
-      --ok:#1f8f5f; --okbg:#eaf8f1; --bad:#d9534f; --badbg:#fdeeee; --text:#243142; --muted:#5f6f82;
-      --border:#dbe6f2;
+      --bg:#f6f8fc; --card:#ffffff; --primary:#c86b7a; --primary2:#7a8fd6; --accent:#f2a7a0;
+      --ink:#2f3441; --muted:#6b7280; --line:#eadfe3;
+      --ok:#1f8f5f; --okbg:#eaf8f1; --bad:#d9534f; --badbg:#fdeeee;
+      --soft:#fff6f7;
     }
     *{box-sizing:border-box}
-    body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-    header{background:linear-gradient(135deg,var(--primary),#3f78b8);color:#fff;padding:24px 18px 18px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-    header .wrap{max-width:980px;margin:0 auto}
-    h1{margin:0;font-size:1.7rem;letter-spacing:.5px}
-    .subtitle{margin-top:6px;opacity:.95;font-size:.96rem}
-    nav{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
-    .tab-btn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:10px 16px;border-radius:999px;cursor:pointer;font-size:.95rem;font-weight:700}
-    .tab-btn.active{background:#fff;color:var(--primary)}
-    .tab-btn.locked{opacity:.6;cursor:not-allowed}
-    main{max-width:980px;margin:20px auto;padding:0 14px 40px}
-    .panel{display:none}
-    .panel.active{display:block}
-    .hero{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 4px 14px rgba(31,45,61,.04)}
-    .hero h2{margin:0 0 8px;color:var(--primary);font-size:1.25rem}
-    .hero p{margin:0;color:var(--muted)}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 4px 14px rgba(31,45,61,.04);margin-bottom:16px}
-    .card h3{margin:0 0 10px;color:var(--primary);font-size:1.18rem}
-    .tag{display:inline-block;background:var(--soft);color:var(--primary);padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:700;margin-left:8px}
-    ul{margin:8px 0 0 1.2em;padding:0}
-    li{margin:7px 0}
-    .key{background:#fff8e8;border-left:4px solid #f0b429;padding:10px 12px;border-radius:8px;margin-top:12px;color:#6a560f}
-    .btn{display:inline-block;border:none;background:var(--primary);color:#fff;padding:11px 18px;border-radius:10px;cursor:pointer;font-size:.96rem;font-weight:700}
-    .btn:hover{background:#244e82}
-    .btn:disabled{background:#a9bfd8;cursor:not-allowed}
-    .btn.secondary{background:#eef4fb;color:var(--primary);border:1px solid #cfe0f3}
-    .btn.secondary:hover{background:#e3eef9}
-    .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
-    .progress-wrap{margin:10px 0 14px}
-    .progress-bar{height:10px;background:#dfeaf7;border-radius:999px;overflow:hidden}
-    .progress-fill{height:100%;background:linear-gradient(90deg,var(--primary2),#6fb08a);width:0%;transition:width .25s ease}
-    .progress-text{color:var(--muted);font-weight:700;font-size:.94rem;margin-bottom:8px}
-    .step-dots{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-    .dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;background:#e7eef7;color:#6a7d93}
-    .dot.done{background:#dff3e8;color:#1f7a55}
-    .dot.current{background:var(--primary);color:#fff}
-    .locked-note{background:#f7f9fc;border:1px dashed #cfdceb;color:#607184;padding:12px 14px;border-radius:10px;margin-top:10px}
-    /* quiz */
-    .quiz-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 4px 14px rgba(31,45,61,.04)}
-    .progress{color:var(--muted);font-weight:700;margin-bottom:6px}
-    .q-title{font-size:1.18rem;font-weight:800;margin:6px 0 14px;color:#1f2f42}
+    body{margin:0;font-family:"Microsoft JhengHei","Noto Sans TC","PingFang TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+    button{font:inherit}
+    .hidden{display:none !important}
+
+    /* Cover */
+    .cover{
+      min-height:100vh;
+      background: radial-gradient(1200px 500px at 10% -10%, #ffe7ea 0%, transparent 60%),
+                  radial-gradient(900px 500px at 100% 10%, #e8ecff 0%, transparent 60%),
+                  linear-gradient(180deg,#fffafb 0%, #f6f8fc 100%);
+      display:flex;align-items:center;justify-content:center;padding:28px 18px;
+    }
+    .cover-card{
+      width:min(920px,100%); background:rgba(255,255,255,.88); backdrop-filter: blur(6px);
+      border:1px solid #f0e4e7; border-radius:28px; padding:34px 28px; box-shadow:0 20px 60px rgba(200,107,122,.12);
+      position:relative; overflow:hidden;
+    }
+    .cover-badge{display:inline-flex;align-items:center;gap:8px;background:#fff0f2;color:#b85667;padding:8px 14px;border-radius:999px;font-weight:700;font-size:.92rem;border:1px solid #f6d9de}
+    .cover h1{margin:16px 0 10px;font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.25;color:#8f3f52;letter-spacing:1px}
+    .cover h1 span{color:#6f7fc8}
+    .cover-sub{font-size:1.05rem;color:#5f6673;max-width:680px;margin:0 0 20px}
+    .cover-icons{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 26px}
+    .icon-pill{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #efe3e6;border-radius:16px;padding:12px 16px;min-width:150px;box-shadow:0 4px 12px rgba(0,0,0,.03)}
+    .icon-pill .ic{font-size:1.7rem;line-height:1}
+    .icon-pill .tx{font-weight:700;color:#4b5563;font-size:.95rem}
+    .icon-pill .tx small{display:block;font-weight:500;color:#7b8593;font-size:.8rem}
+    .cover-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px}
+    .btn-primary{background:linear-gradient(135deg,#d06f80,#b85d70);color:#fff;border:none;padding:14px 28px;border-radius:14px;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(200,107,122,.28)}
+    .btn-primary:hover{transform:translateY(-1px);filter:brightness(.98)}
+    .btn-outline{background:#fff;color:#8f3f52;border:2px solid #efcfd5;padding:12px 22px;border-radius:14px;font-size:1rem;font-weight:700;cursor:pointer}
+    .btn-outline:hover{background:#fff8f9}
+    .cover-note{margin-top:22px;color:#7a8290;font-size:.9rem}
+    .cover-decor{position:absolute;right:-30px;bottom:-20px;font-size:180px;opacity:.10;line-height:1;pointer-events:none}
+
+    /* App layout */
+    .app{display:none;min-height:100vh}
+    .topbar{
+      position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);
+      border-bottom:1px solid #ecdfe2; padding:10px 16px;
+    }
+    .topbar-inner{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:#a14d60;font-size:1.05rem}
+    .brand .logo{width:38px;height:38px;background:linear-gradient(135deg,#f0a3ad,#c86b7a);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem}
+    .nav{display:flex;gap:8px;flex-wrap:wrap}
+    .nav button{border:none;background:#f7f2f3;color:#6b5a5e;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;font-size:.92rem}
+    .nav button.active{background:#c86b7a;color:#fff}
+    .nav button:hover:not(.active){background:#f0e7e9}
+
+    .container{max-width:1040px;margin:0 auto;padding:20px 16px 60px}
+    .page{display:none}
+    .page.active{display:block}
+
+    .hero-strip{background:linear-gradient(135deg,#fff0f2,#f0f3ff);border:1px solid #ecdfe2;border-radius:20px;padding:22px 22px;margin-bottom:18px}
+    .hero-strip h2{margin:0 0 6px;color:#a14d60;font-size:1.5rem}
+    .hero-strip p{margin:0;color:#666}
+
+    .section-card{background:var(--card);border:1px solid #ebe3e5;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 4px 14px rgba(50,30,40,.03)}
+    .section-card h3{margin:0 0 12px;color:#a14d60;font-size:1.2rem;display:flex;align-items:center;gap:10px}
+    .section-card h3 .sicon{font-size:1.3rem}
+    .section-card h4{margin:16px 0 8px;color:#5a6075;font-size:1.02rem}
+    .section-card p{margin:8px 0}
+    .section-card ul{margin:8px 0 8px 1.2em;padding:0}
+    .section-card li{margin:6px 0}
+    .note{background:#fff8ef;border-left:4px solid #f0b36a;padding:10px 14px;border-radius:8px;margin-top:12px;color:#7a5a2a;font-size:.95rem}
+    .soft{background:#f8f6ff;border-left:4px solid #9aa7e8;padding:10px 14px;border-radius:8px;margin-top:12px;color:#555d86;font-size:.95rem}
+
+    /* Quiz highlight in content */
+    .quiz-point{color:#c62828;font-weight:700;border-bottom:2px solid #f2b8b8;padding:0 2px}
+    .quiz-point.focused{
+      background:#ffe6e6; border-radius:4px; box-shadow:0 0 0 4px #ffe6e6;
+      animation:pulse 1.2s ease-in-out 2;
+    }
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,40,40,.35)}70%{box-shadow:0 0 0 10px rgba(198,40,40,0)}100%{box-shadow:0 0 0 0 rgba(198,40,40,0)}}
+    .key-label{display:inline-block;background:#fde8e8;color:#b71c1c;font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle;border:1px solid #f3caca}
+
+    /* floating back-to-quiz */
+    .back-quiz-float{
+      position:fixed;right:16px;bottom:18px;z-index:80;background:#7a8fd6;color:#fff;border:none;
+      padding:14px 18px;border-radius:999px;font-weight:800;box-shadow:0 10px 24px rgba(122,143,214,.35);cursor:pointer;
+      display:none;align-items:center;gap:8px;
+    }
+    .back-quiz-float.show{display:inline-flex}
+    .review-banner{
+      display:none; position:sticky; top:68px; z-index:40; margin-bottom:14px;
+      background:#fff1f1;border:1px solid #f2caca;color:#a12929;padding:12px 16px;border-radius:12px;font-weight:700;
+    }
+    .review-banner.show{display:block}
+
+    /* Quiz */
+    .quiz-shell{background:#fff;border:1px solid #ebe3e5;border-radius:20px;padding:24px;box-shadow:0 6px 18px rgba(50,30,40,.04)}
+    .q-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+    .q-progress{color:#8a5a64;font-weight:800}
+    .q-score{color:#6b7280;font-weight:700;font-size:.92rem}
+    .q-text{font-size:1.15rem;font-weight:800;color:#3a3340;margin:10px 0 16px;line-height:1.7}
     .options{display:grid;gap:10px}
-    .option{border:1px solid #ccdced;background:#fbfdff;border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;font-size:1rem;line-height:1.6}
-    .option:hover{background:#f0f6fd;border-color:#9fc0e6}
-    .option.correct{background:var(--okbg);border-color:#86d0ad;color:#135f3f;font-weight:700}
-    .option.wrong{background:var(--badbg);border-color:#f0b6b4;color:#8f2f2c}
-    .option:disabled{cursor:default}
-    .feedback{margin-top:16px;padding:14px 16px;border-radius:12px;display:none}
+    .opt{border:1px solid #dccfd3;background:#fffaf9;border-radius:14px;padding:14px 16px;text-align:left;cursor:pointer;font-size:1rem;line-height:1.6;transition:.15s}
+    .opt:hover:not(:disabled){background:#fff1f3;border-color:#e7aeb8}
+    .opt.correct{background:var(--okbg);border-color:#86d0ad;color:#135f3f;font-weight:700}
+    .opt.wrong{background:var(--badbg);border-color:#f0b6b4;color:#8f2f2c}
+    .opt:disabled{cursor:default}
+    .feedback{display:none;margin-top:16px;padding:16px;border-radius:14px;border:1px solid transparent}
     .feedback.show{display:block}
-    .feedback.ok{background:var(--okbg);border:1px solid #bfe6d1;color:#155f41}
-    .feedback.bad{background:var(--badbg);border:1px solid #f2caca;color:#8a2f2c}
-    .feedback .fb-title{font-weight:800;margin-bottom:6px;font-size:1.02rem}
-    .quiz-footer{margin-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
-    .score-box{background:#f7fbff;border:1px solid #d8e8f8;border-radius:12px;padding:14px 16px;margin-top:16px}
-    .result-big{font-size:1.5rem;font-weight:800;color:var(--primary);margin:0 0 6px}
+    .feedback.ok{background:var(--okbg);border-color:#bfe6d1;color:#155f41}
+    .feedback.bad{background:var(--badbg);border-color:#f2caca;color:#8a2f2c}
+    .fb-title{font-weight:800;font-size:1.05rem;margin-bottom:6px}
+    .fb-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .btn-sm{border:none;padding:10px 16px;border-radius:10px;font-weight:800;cursor:pointer;font-size:.92rem}
+    .btn-danger{background:#d85c5c;color:#fff}
+    .btn-danger:hover{background:#c84d4d}
+    .btn-secondary{background:#eef1fb;color:#5b6fb8}
+    .btn-secondary:hover{background:#e3e8fa}
+    .btn-next{background:#c86b7a;color:#fff}
+    .btn-next:hover{background:#b85d70}
+    .quiz-footer{margin-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
     .muted{color:var(--muted)}
-    .review-link{color:var(--primary);font-weight:700;text-decoration:underline;cursor:pointer;background:none;border:none;padding:0;font:inherit}
-    .mini-note{font-size:.92rem;color:var(--muted);margin-top:10px}
-    .summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
-    @media (max-width:800px){.summary-grid{grid-template-columns:1fr} h1{font-size:1.45rem}}
-    .summary-item{background:#fbfdff;border:1px solid #dbe8f5;border-radius:12px;padding:14px}
-    .summary-item h4{margin:0 0 6px;color:var(--primary);font-size:1rem}
-    .summary-item ul{margin:0 0 0 1.1em}
-    .summary-item li{margin:4px 0;font-size:.95rem}
-    footer{max-width:980px;margin:0 auto;padding:0 16px 28px;color:#6a7787;font-size:.9rem}
+
+    /* Result */
+    .result-card{text-align:center;padding:30px 20px}
+    .score-big{font-size:3rem;font-weight:900;color:#c86b7a;margin:6px 0}
+    .result-msg{font-size:1.05rem;color:#555;margin-bottom:10px}
+    .result-detail{margin-top:18px;text-align:left;background:#faf7f8;border:1px solid #eee3e6;border-radius:14px;padding:16px}
+    .result-detail ul{margin:8px 0 0 1.2em}
+    .pill{display:inline-block;padding:6px 12px;border-radius:999px;background:#fff0f2;color:#b35666;font-weight:700;font-size:.85rem}
+
+    /* References */
+    .ref-list{list-style:none;padding:0;margin:0}
+    .ref-list li{padding:12px 0;border-bottom:1px dashed #eadfe3;font-size:.94rem}
+    .ref-list li:last-child{border-bottom:none}
+    .ref-list a{color:#6f7fc8;word-break:break-all;text-decoration:underline}
+    .ref-list a:hover{color:#4f61b0}
+    .ref-group-title{margin:18px 0 8px;color:#7a5a64;font-size:1rem;font-weight:800}
+
+    .footer{margin-top:26px;color:#7b8593;font-size:.86rem;text-align:center;padding:10px 0}
+
+    @media (max-width:700px){
+      .cover-card{padding:26px 20px}
+      .section-card{padding:18px}
+      .quiz-shell{padding:18px}
+      .nav button{padding:9px 10px;font-size:.86rem}
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <h1>更年期健康教材APP</h1>
-      <div class="subtitle">互動式健康教材｜逐頁閱讀、確認後前進、測驗回饋、結果後重點整理</div>
-      <nav>
-        <button class="tab-btn active" data-tab="learn" onclick="showTab('learn')">學習重點</button>
-        <button class="tab-btn" data-tab="quiz" id="quizTabBtn" onclick="tryOpenQuiz()">自我測驗（6題）</button>
-        <button class="tab-btn" data-tab="result" onclick="showTab('result')">測驗結果</button>
-      </nav>
+
+  <!-- COVER -->
+  <section class="cover" id="coverPage">
+    <div class="cover-card">
+      <div class="cover-badge">🌸 女性健康自學教材</div>
+      <h1>更年期健康守護站<br><span>認識變化，溫柔照顧自己</span></h1>
+      <p class="cover-sub">這是一份專為更年期女性與家人設計的互動式學習網頁。用手機就能輕鬆閱讀，透過重點整理與自我測驗，一起了解更年期的身心變化與照護方法。</p>
+
+      <div class="cover-icons">
+        <div class="icon-pill"><div class="ic">🌡️</div><div class="tx">認識症狀<small>生理與心理變化</small></div></div>
+        <div class="icon-pill"><div class="ic">🥗</div><div class="tx">飲食保健<small>鈣質、蛋白質與營養</small></div></div>
+        <div class="icon-pill"><div class="ic">🏃‍♀️</div><div class="tx">運動守護<small>有氧、肌力與伸展</small></div></div>
+        <div class="icon-pill"><div class="ic">📝</div><div class="tx">自我測驗<small>做錯可回顧重點</small></div></div>
+      </div>
+
+      <div class="cover-actions">
+        <button class="btn-primary" onclick="enterApp('learn')">開始學習 →</button>
+        <button class="btn-outline" onclick="enterApp('quiz')">直接挑戰測驗</button>
+      </div>
+      <div class="cover-note">💡 建議先閱讀學習內容，再進行自我測驗，效果更好喔！</div>
+      <div class="cover-decor">🌷</div>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <section id="tab-learn" class="panel active">
-      <div class="hero">
-        <h2>學習說明</h2>
-        <p>請依序閱讀重點。每一點閱讀完成後，請按「我已閱讀本重點，前往下一點」才能進入下一頁。</p>
-        <div class="progress-wrap">
-          <div class="progress-text" id="learnProgressText">閱讀進度：第 1 / 6 點（已確認 0 / 6）</div>
-          <div class="progress-bar"><div class="progress-fill" id="learnProgressFill"></div></div>
-          <div class="step-dots" id="stepDots"></div>
+  <!-- APP -->
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand"><div class="logo">🌸</div><div>更年期健康守護站</div></div>
+        <nav class="nav">
+          <button id="nav-learn" class="active" onclick="showPage('learn')">學習內容</button>
+          <button id="nav-quiz" onclick="showPage('quiz')">自我測驗</button>
+          <button id="nav-result" onclick="showPage('result')">測驗結果</button>
+          <button id="nav-refs" onclick="showPage('refs')">文獻查證</button>
+          <button id="nav-cover" onclick="goCover()">回封面</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="review-banner" id="reviewBanner">📍 <span id="reviewBannerText">已帶你回到相關重點，請看紅色標示處。複習完可點右下角「返回測驗繼續作答」。</span></div>
+
+      <!-- LEARN PAGE -->
+      <div class="page active" id="page-learn">
+        <div class="hero-strip">
+          <h2>學習內容</h2>
+          <p>重點整理（依兩份文獻彙整）。<span style="color:#c62828;font-weight:700;">紅色文字</span>為測驗重點，請特別留意。</p>
+        </div>
+
+        <section class="section-card" id="sec-def">
+          <h3><span class="sicon">🌱</span>一、更年期是什麼？</h3>
+          <ul>
+            <li>更年期是女性自然的生理過渡期，不是疾病。</li>
+            <li><span class="quiz-point" id="hp-age">常見於 45～55 歲；臺灣女性自然停經中位數約 50 歲</span><span class="key-label">測驗重點</span>。</li>
+            <li>原因：卵巢功能下降，雌激素/黃體素分泌波動，最終停經。</li>
+          </ul>
+          <p class="muted" style="font-size:.88rem;margin:8px 0 0;">（文獻：孫等，2012；林等，2023；吳，2025）</p>
+        </section>
+
+        <section class="section-card" id="sec-symptom">
+          <h3><span class="sicon">🌡️</span>二、常見症狀</h3>
+          <ul>
+            <li><span class="quiz-point" id="hp-hotflash">最常見血管舒縮症狀：熱潮紅、夜間盜汗</span><span class="key-label">測驗重點</span>（可能伴隨心悸、出汗、睡眠中斷）。</li>
+            <li>月經改變：週期不規則、經血量增減，最後停經。</li>
+            <li>泌尿生殖道：陰道乾澀、性交疼痛、頻尿/急尿/漏尿。</li>
+            <li>心理與睡眠：情緒波動、焦慮憂鬱、失眠或睡不好。</li>
+            <li>身體變化：骨質流失、肌力下降、關節痠痛、體脂增加。</li>
+            <li><span class="quiz-point" id="hp-bleed">停經後再次出血、異常大量或持續出血，不是正常現象，應儘速就醫檢查</span><span class="key-label">測驗重點</span>。</li>
+          </ul>
+          <p class="muted" style="font-size:.88rem;margin:8px 0 0;">（文獻：蔡、吳，2018；林等，2023；洪，2026）</p>
+        </section>
+
+        <section class="section-card" id="sec-care">
+          <h3><span class="sicon">🥗</span>三、日常保健重點</h3>
+          <h4>飲食與營養</h4>
+          <ul>
+            <li><span class="quiz-point" id="hp-calcium">鈣質：31～70 歲女性每日建議 1,000 毫克</span><span class="key-label">測驗重點</span>（牛奶、豆腐、小魚乾、黑芝麻）。</li>
+            <li>維生素 D：幫助鈣吸收（適度日曬、鮭魚等）。</li>
+            <li>蛋白質、蔬果全穀、足夠水分；少油少鹽少糖。</li>
+          </ul>
+          <h4>運動</h4>
+          <ul>
+            <li><span class="quiz-point" id="hp-aerobic">有氧運動：每週至少 150 分鐘中等強度（或 75 分鐘高強度）</span><span class="key-label">測驗重點</span>，如快走、游泳、騎車。</li>
+            <li>肌力訓練：每週 2～3 次，維持肌肉與骨密度。</li>
+            <li>伸展/平衡：瑜珈、太極、伸展，幫助關節與防跌。</li>
+            <li><span class="quiz-point" id="hp-kegel">凱格爾運動：收縮骨盆底肌 10 秒，放鬆 10 秒，重複 20 次以上</span><span class="key-label">測驗重點</span>。</li>
+            <li><span class="quiz-point" id="hp-leak">咳嗽、打噴嚏、大笑、跳躍時漏尿 → 優先加強凱格爾（骨盆底肌）運動</span><span class="key-label">測驗重點</span>。</li>
+          </ul>
+          <div class="note">F4 守則：聰明飲食、活力運動、心靈支持、親朋陪伴。</div>
+          <p class="muted" style="font-size:.88rem;margin:8px 0 0;">（文獻：衛生福利部國民健康署，2018／2022／2025；洪，2026）</p>
+        </section>
+
+        <section class="section-card" id="sec-relief">
+          <h3><span class="sicon">💆‍♀️</span>四、緩解與就醫</h3>
+          <ul>
+            <li><span class="quiz-point" id="hp-relief">熱潮紅發作：暫停活動到通風處、深慢腹式呼吸、適度降溫（鬆衣物/補充涼水/冷敷）、觀察記錄</span><span class="key-label">測驗重點</span>。</li>
+            <li>睡眠與情緒：規律作息、睡前避開咖啡因酒精、放鬆練習（腹式呼吸/冥想）。</li>
+            <li>陰道乾澀/漏尿：可用潤滑或保濕產品、做骨盆底肌訓練；持續不適要就醫。</li>
+            <li>治療：荷爾蒙或非荷爾蒙治療需由醫師評估，<strong>不可自行買藥或調整劑量</strong>。</li>
+          </ul>
+          <div class="note">🚨 何時就醫：停經後出血、嚴重熱潮紅/失眠/憂鬱、反覆泌尿道感染、胸痛或單側無力（緊急撥 119）。</div>
+          <p class="muted" style="font-size:.88rem;margin:8px 0 0;">（文獻：蔡、吳，2018；NAMS Advisory Panel, 2022；New Collective Author, 2023）</p>
+        </section>
+
+        <section class="section-card" id="sec-support">
+          <h3><span class="sicon">🤝</span>五、家人支持</h3>
+          <ul>
+            <li><strong>聽：</strong>耐心傾聽，不批評否定。</li>
+            <li><strong>問：</strong>主動關心身體與情緒需求。</li>
+            <li><strong>陪：</strong>一起運動、分擔家務、陪同就醫。</li>
+          </ul>
+          <p class="muted" style="font-size:.88rem;margin:8px 0 0;">（文獻：孫等，2012；衛生福利部國民健康署，2020）</p>
+        </section>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <button class="btn-primary" onclick="showPage('quiz')">我讀完了，前往自我測驗 →</button>
+          <button class="btn-outline" onclick="showPage('refs')">查看文獻查證</button>
         </div>
       </div>
 
-      <div class="card" id="learnCard"></div>
-      <div class="btn-row" id="learnNav"></div>
-      <div id="learnLockMsg" class="locked-note" style="display:none;"></div>
-    </section>
-
-    <section id="tab-quiz" class="panel">
-      <div class="hero">
-        <h2>自我測驗</h2>
-        <p>共 6 題。選擇答案後會立即得到回饋；若答錯可查看詳解，並可回到學習重點複習。</p>
-      </div>
-
-      <div class="quiz-wrap">
-        <div class="progress" id="progressText">第 1 題 / 共 6 題</div>
-        <div class="q-title" id="questionText"></div>
-        <div class="options" id="optionsBox"></div>
-
-        <div id="feedbackBox" class="feedback">
-          <div class="fb-title" id="fbTitle"></div>
-          <div id="fbText"></div>
-          <div class="btn-row" style="margin-top:12px;">
-            <button class="btn secondary" onclick="goReviewFromQuiz()">回到學習重點複習</button>
-          </div>
+      <!-- QUIZ PAGE -->
+      <div class="page" id="page-quiz">
+        <div class="hero-strip">
+          <h2>自我測驗</h2>
+          <p>共 8 題，選擇後會立即看到結果。答錯時可以點「回到重點段落複習」，系統會帶你回到對應內容並標示重點，複習完再回來繼續作答。</p>
         </div>
 
-        <div class="quiz-footer">
-          <div class="muted" id="scoreMini">目前得分：0 / 6</div>
-          <div class="btn-row" style="margin-top:0;">
-            <button class="btn secondary" onclick="restartQuiz()">重新作答</button>
-            <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display:none;">下一題</button>
+        <div class="quiz-shell">
+          <div class="q-meta">
+            <div class="q-progress" id="qProgress">第 1 題 / 共 8 題</div>
+            <div class="q-score" id="qScore">目前得分：0 / 8</div>
+          </div>
+          <div class="q-text" id="qText"></div>
+          <div class="options" id="qOptions"></div>
+
+          <div class="feedback" id="qFeedback">
+            <div class="fb-title" id="fbTitle"></div>
+            <div id="fbText"></div>
+            <div class="fb-actions" id="fbActions"></div>
+          </div>
+
+          <div class="quiz-footer">
+            <div class="muted" id="qHint">請先作答本題。</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn-sm btn-secondary" onclick="restartQuiz()">重新測驗</button>
+              <button class="btn-sm btn-next" id="nextBtn" onclick="nextQuestion()" style="display:none;">下一題 →</button>
+            </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <section id="tab-result" class="panel">
-      <div class="hero">
-        <h2>測驗結果</h2>
-        <p>完成測驗後，請查看結果並再次整理重點。</p>
-      </div>
-      <div class="card">
-        <p class="result-big" id="resultScore">尚未完成測驗</p>
-        <p id="resultMsg" class="muted">請先完成 6 題測驗。</p>
-        <div id="resultDetail" class="score-box" style="display:none;"></div>
-      </div>
-
-      <div class="card" id="postResultSummary" style="display:none;">
-        <h3>測驗後重點再整理 <span class="tag">請再次複習</span></h3>
-        <p class="muted" style="margin-top:0;">以下為本次教材最重要的觀念，建議再看一次，加深記憶。</p>
-        <div class="summary-grid">
-          <div class="summary-item">
-            <h4>1. 更年期是什麼</h4>
-            <ul>
-              <li>更年期是自然生理階段，不是疾病。</li>
-              <li>主因是卵巢功能下降、雌激素減少。</li>
-              <li>常見年齡約 45～55 歲（台灣停經中位數約 50 歲）。</li>
-            </ul>
-          </div>
-          <div class="summary-item">
-            <h4>2. 常見症狀</h4>
-            <ul>
-              <li>心悸、熱潮紅、夜間盜汗。</li>
-              <li>情緒不穩、焦慮憂鬱、失眠。</li>
-              <li>陰道乾澀、頻尿/尿失禁、關節僵硬等。</li>
-            </ul>
-          </div>
-          <div class="summary-item">
-            <h4>3. 運動與保健</h4>
-            <ul>
-              <li>運動對更年期有好處：護心肺、護骨骼肌力、助睡眠與情緒。</li>
-              <li>可做：游泳、慢走（有氧）、深蹲（肌力）等，循序漸進。</li>
-              <li>生活保健：均衡飲食、規律作息、減少菸酒咖啡因/辛辣。</li>
-            </ul>
-          </div>
-          <div class="summary-item">
-            <h4>4. 伴侶支持</h4>
-            <ul>
-              <li>傾聽代替說教。</li>
-              <li>主動分擔壓力。</li>
-              <li>尊重獨處時間，不把情緒對號入座。</li>
-            </ul>
+      <!-- RESULT PAGE -->
+      <div class="page" id="page-result">
+        <div class="hero-strip">
+          <h2>測驗結果</h2>
+          <p>完成 8 題後，這裡會顯示你的分數與需要再加強的重點。</p>
+        </div>
+        <div class="section-card result-card">
+          <div class="pill">學習成果</div>
+          <div class="score-big" id="scoreBig">0 / 8</div>
+          <div class="result-msg" id="resultMsg">尚未完成測驗，快去挑戰看看吧！</div>
+          <div id="resultDetail" class="result-detail" style="display:none;"></div>
+          <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="showPage('quiz')">前往測驗 / 再測一次</button>
+            <button class="btn-outline" onclick="showPage('learn')">回到學習內容</button>
           </div>
         </div>
-        <div class="btn-row">
-          <button class="btn secondary" onclick="showTab('learn'); goToLearnPoint(0);">回到第1點重新閱讀</button>
-          <button class="btn" onclick="startQuiz()">再測驗一次</button>
+      </div>
+
+      <!-- REFERENCES PAGE -->
+      <div class="page" id="page-refs">
+        <div class="hero-strip">
+          <h2>文獻查證</h2>
+          <p>以下為本教材整理依據的參考文獻與資料來源，點擊連結可直接開啟原始網頁（部分為 DOI 或資料庫連結）。</p>
+        </div>
+
+        <div class="section-card">
+          <div class="ref-group-title">📚 期末報告參考文獻（APA 格式）</div>
+          <ul class="ref-list">
+            <li>三軍總醫院澎湖分院護理科（2014）．胸腔物理治療。<a href="https://wwwv.tsgh.ndmutsgh.edu.tw/files/web/195/file_up/40000/5754/P-CS-05.pdf?utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">https://wwwv.tsgh.ndmutsgh.edu.tw/files/web/195/file_up/40000/5754/P-CS-05.pdf</a></li>
+            <li>三軍總醫院護理部（2023）．肺部復原訓練護理指導。<a href="https://wwwv.tsgh.ndmutsgh.edu.tw/files/web/196/file_up/50000/17295/CM-06%E8%82%BA%E9%83%A8%E5%BE%A9%E5%8E%9F%E8%A8%93%E7%B7%B4%E8%AD%B7%E7%90%86%E6%8C%87%E5%B0%8E.pdf?utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">https://wwwv.tsgh.ndmutsgh.edu.tw/.../肺部復原訓練護理指導.pdf</a></li>
+            <li>吳佳芬、王珮翎、洪迪萱、邱宜令（2026）．女性更年期症狀與睡眠品質相關性之探討．南臺灣醫學雜誌，22（1），30–42。<a href="https://doi.org/10.6726/MJST.202606_22(1).0004" target="_blank" rel="noopener">https://doi.org/10.6726/MJST.202606_22(1).0004</a></li>
+            <li>吳珮琪（2025）．35歲就開始更年期了嗎？安度更年期一起優雅的變老．好健康，（72），42–45。<a href="https://www.airitilibrary.com/Article/Detail?DocID=P20240429002-N202504180020-00012" target="_blank" rel="noopener">https://www.airitilibrary.com/Article/Detail?DocID=P20240429002-N202504180020-00012</a></li>
+            <li>吳德強、趙詠珍（2022）．如何面對更年期症狀？禪天下，（207），72–74。<a href="https://www.airitilibrary.com/Article/Detail?DocID=16837754-202206-202205310011-202205310011-72-74" target="_blank" rel="noopener">https://www.airitilibrary.com/Article/Detail?DocID=16837754-202206-202205310011-202205310011-72-74</a></li>
+            <li>沈瑋蓉（2024）．優雅擁抱熟齡生活：淺談更年期症狀與治療．彰基院訊，41（8），22–23。<a href="https://www.airitilibrary.com/Article/Detail?DocID=P20140814001-N202409120013-00010" target="_blank" rel="noopener">https://www.airitilibrary.com/Article/Detail?DocID=P20140814001-N202409120013-00010</a></li>
+            <li>林柏均、徐以丞、彭晉瑋、黃郁晴、蔡舒評、劉章綾（2023）．女性更年期保健．消費者報導，（504），21–26。</li>
+            <li>洪雅珊（2026）．迎向人生新扉頁：更年期女性的運動與健康超前部署．奇美醫訊，（152），28–29。</li>
+            <li>孫曉薇、花蓮慈濟醫學中心護理部健康專欄編輯小組（2012）．樂活更年期．人醫心傳－慈濟醫療人文月刊，（100），69–71。<a href="https://doi.org/10.30151/MH.201204.0019" target="_blank" rel="noopener">https://doi.org/10.30151/MH.201204.0019</a></li>
+            <li>陳牧如、林聯華（2003）．婦女更年期與運動介入．大專體育，（64），155–160。<a href="https://doi.org/10.6162/SRR.2003.64.25" target="_blank" rel="noopener">https://doi.org/10.6162/SRR.2003.64.25</a></li>
+            <li>蔡宛庭、吳美鳳（2018）．擺脫更年期不適，享受健康美麗．彰基院訊，35（4），24–25。<a href="https://www.airitilibrary.com/Article/Detail?DocID=P20140814001-201804-201805220022-201805220022-24-25" target="_blank" rel="noopener">https://www.airitilibrary.com/Article/Detail?DocID=P20140814001-201804-201805220022-201805220022-24-25</a></li>
+          </ul>
+
+          <div class="ref-group-title">🌐 政府與官方衛教資料</div>
+          <ul class="ref-list">
+            <li>衛生福利部國民健康署（無日期）．代謝症候群。<a href="https://www.hpa.gov.tw/pages/list.aspx?nodeid=221" target="_blank" rel="noopener">https://www.hpa.gov.tw/pages/list.aspx?nodeid=221</a></li>
+            <li>衛生福利部國民健康署（2020年10月16日）．更年期的家人，更需要您的關心！<a href="https://www.mohw.gov.tw/cp-16-56065-1.html" target="_blank" rel="noopener">https://www.mohw.gov.tw/cp-16-56065-1.html</a></li>
+            <li>衛生福利部屏東醫院（2021）．泌尿道感染。<a href="https://netreg.pntn.mohw.gov.tw/he/77%E6%B3%8C%E5%B0%BF%E9%81%93%E6%84%9F%E6%9F%93.pdf" target="_blank" rel="noopener">https://netreg.pntn.mohw.gov.tw/he/77泌尿道感染.pdf</a></li>
+            <li>衛生福利部國民健康署（2022年10月18日）．女性1/3的歲月在更年期後渡過　3個秘訣改善更年期不適。<a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4576&amp;pid=16194" target="_blank" rel="noopener">https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=4576&amp;pid=16194</a></li>
+            <li>衛生福利部國民健康署（2023年10月18日）．更年期心血管疾病風險倍速升「定期健檢、心動舒食」，及早預防，遠離健康威脅！<a href="https://www.mohw.gov.tw/cp-2704-76283-1.html" target="_blank" rel="noopener">https://www.mohw.gov.tw/cp-2704-76283-1.html</a></li>
+            <li>衛生福利部國民健康署（2025年10月18日）．「F4」生活守則 更年期遠離代謝症候群。<a href="https://www.mohw.gov.tw/cp-16-84238-1.html" target="_blank" rel="noopener">https://www.mohw.gov.tw/cp-16-84238-1.html</a></li>
+          </ul>
+
+          <div class="ref-group-title">🌍 國際參考文獻</div>
+          <ul class="ref-list">
+            <li>“The 2022 Hormone Therapy Position Statement of The North American Menopause Society” Advisory Panel. (2022). <em>The 2022 hormone therapy position statement of The North American Menopause Society.</em> <em>Menopause, 29</em>(7), 767–794. <a href="https://doi.org/10.1097/GME.0000000000002028" target="_blank" rel="noopener">https://doi.org/10.1097/GME.0000000000002028</a></li>
+            <li>New Collective Author. (2023). <em>The 2023 nonhormone therapy position statement of The North American Menopause Society.</em> <em>Menopause, 30</em>(6), 573–590. <a href="https://doi.org/10.1097/GME.0000000000002200" target="_blank" rel="noopener">https://doi.org/10.1097/GME.0000000000002200</a></li>
+          </ul>
+          <p class="muted" style="margin-top:14px;font-size:.9rem;">註：本網頁為課堂學習與衛教整理用途，內容依據上述文獻彙整；實際診療與用藥請諮詢專業醫療人員。</p>
         </div>
       </div>
-    </section>
-  </main>
 
-  <footer>本教材依「文獻大概版本1216.docx」重點整理，用於更年期健康教育與自我學習。</footer>
+      <div class="footer">更年期健康守護站｜教學原理期末報告互動教材</div>
+    </main>
+  </div>
+
+  <button class="back-quiz-float" id="backQuizBtn" onclick="returnToQuiz()">↩ 返回測驗繼續作答</button>
 
   <script>
-    const learnPoints = [
+    // ---------- Navigation ----------
+    const pages = ['learn','quiz','result','refs'];
+    function enterApp(page){
+      document.getElementById('coverPage').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      showPage(page || 'learn');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    function goCover(){
+      document.getElementById('app').style.display = 'none';
+      document.getElementById('coverPage').style.display = 'flex';
+      hideReviewBanner();
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    function showPage(name){
+      pages.forEach(p => {
+        document.getElementById('page-' + p).classList.toggle('active', p === name);
+        const nav = document.getElementById('nav-' + p);
+        if(nav) nav.classList.toggle('active', p === name);
+      });
+      if(name !== 'learn') hideReviewBanner();
+      if(name !== 'learn') document.getElementById('backQuizBtn').classList.remove('show');
+      window.scrollTo({top:0, behavior:'smooth'});
+      if(name === 'result') renderResult();
+    }
+
+    // ---------- Quiz Data ----------
+    const questions = [
       {
-        title: "1. 更年期是什麼",
-        tag: "基礎觀念",
-        html: `
-          <ul>
-            <li>更年期是女性生命歷程中的<strong>自然生理階段</strong>，不是疾病。</li>
-            <li>主要原因：卵巢功能逐漸下降，<strong>雌激素分泌減少</strong>，造成身體調節改變。</li>
-            <li>台灣女性停經中位數約 <strong>50 歲</strong>；常見年齡約 45～55 歲。</li>
-            <li>圍更年期（perimenopause）：停經前功能不穩定的過渡期。</li>
-          </ul>
-          <div class="key">重點：更年期不是因為生病，而是荷爾蒙變化帶來的生理轉換。</div>`
+        q: "1. 根據教材內容，臺灣女性自然停經的中位數年齡約為幾歲？更年期常見發生於哪個年齡區間？",
+        options: ["約 40 歲；35～45 歲", "約 50 歲；45～55 歲", "約 60 歲；55～65 歲", "約 45 歲；30～40 歲"],
+        answer: 1,
+        explain: "教材指出，更年期通常發生於 45 至 55 歲之間，臺灣女性自然停經的中位數年齡約為 50 歲，但每位女性進入的時間與症狀嚴重程度都不同。",
+        section: "sec-def",
+        highlight: "hp-age"
       },
       {
-        title: "2. 常見症狀",
-        tag: "症狀辨識",
-        html: `
-          <ul>
-            <li><strong>身體：</strong>熱潮紅、夜間盜汗、心悸、頭痛、關節僵硬、肌肉痠痛。</li>
-            <li><strong>情緒/認知：</strong>情緒不穩、焦慮、憂鬱、煩躁、注意力與記憶力下降。</li>
-            <li><strong>睡眠：</strong>失眠、入睡困難、半夜易醒、睡眠品質差。</li>
-            <li><strong>泌尿生殖：</strong>陰道乾澀、性交不適、頻尿、尿失禁。</li>
-            <li><strong>長期風險：</strong>骨質疏鬆、心血管疾病、代謝症候群風險增加。</li>
-          </ul>
-          <div class="key">重點：心悸、情緒不穩、失眠都可能是更年期症狀。</div>`
+        q: "2. 更年期女性最常見的血管舒縮症狀是什麼？",
+        options: ["頭髮變白與視力模糊", "熱潮紅與夜間盜汗", "食慾大增與嗜睡", "皮膚過敏與蕁麻疹"],
+        answer: 1,
+        explain: "熱潮紅與夜間盜汗是更年期女性最常見的血管舒縮症狀。發作時可能突然燥熱、臉部/頸部/胸部潮紅、出汗及心悸，夜間發作還可能影響睡眠品質。",
+        section: "sec-symptom",
+        highlight: "hp-hotflash"
       },
       {
-        title: "3. 治療與日常保健",
-        tag: "自我照顧",
-        html: `
-          <ul>
-            <li><strong>就醫評估：</strong>超過45歲月經不規則或症狀影響生活，應諮詢醫師。</li>
-            <li><strong>治療方式：</strong>荷爾蒙療法、非荷爾蒙藥物（如低劑量抗憂鬱藥）、局部陰道雌激素、潤滑劑等，需由醫師評估。</li>
-            <li><strong>生活調整：</strong>均衡飲食（鈣、維生素D、蔬果全穀）、規律運動、充足睡眠、壓力管理。</li>
-            <li><strong>避免：</strong>吸菸、過量飲酒、過多咖啡因與辛辣食物（可能誘發熱潮紅）。</li>
-            <li><strong>熱潮紅即時3步驟：</strong>深慢腹式呼吸 → 局部降溫/喝涼開水 → 洋蔥式散熱並擦乾汗水。</li>
-          </ul>
-          <div class="key">重點：症狀困擾時可就醫評估，日常保健與生活調整也很重要。</div>`
+        q: "3. 關於更年期後的陰道出血，下列哪一項觀念正確？",
+        options: ["停經後再次出血是正常老化，不用理會", "只要沒有疼痛，任何出血都一定是更年期正常現象", "停經後再次出血或異常陰道出血不應視為正常，應儘速就醫檢查", "喝熱水休息幾天就好，一律不需要就醫"],
+        answer: 2,
+        explain: "教材提醒：停經後再次出血、月經量異常增加或持續性陰道出血，不應視為正常更年期現象，應儘速至婦產科接受檢查，以排除其他婦科疾病。",
+        section: "sec-symptom",
+        highlight: "hp-bleed"
       },
       {
-        title: "4. 更年期適合的運動",
-        tag: "運動建議",
-        html: `
-          <ul>
-            <li><strong>有氧運動：</strong>快走、慢走、慢跑、游泳、騎腳踏車、有氧舞蹈（改善心肺、控制體重）。</li>
-            <li><strong>肌力訓練：</strong>啞鈴、彈力帶、深蹲、上下肢/軀幹訓練（增肌力、護骨質）。</li>
-            <li><strong>柔軟度訓練：</strong>瑜伽、伸展（增加關節活動度、減少僵硬）。</li>
-            <li><strong>骨盆底肌運動：</strong>凱格爾運動（改善漏尿）。</li>
-            <li><strong>好處：</strong>改善心肺與代謝、維持骨密度與肌力、減輕壓力焦慮、改善睡眠與生活品質。</li>
-          </ul>
-          <div class="key">重點：游泳、慢走與深蹲都適合更年期女性；重點是規律、循序漸進與安全。</div>`
+        q: "4. 為了維持骨骼健康，31 至 70 歲女性每日鈣質建議攝取量為多少？",
+        options: ["300 毫克", "600 毫克", "1,000 毫克", "2,500 毫克"],
+        answer: 2,
+        explain: "依據國人膳食營養素參考攝取量，31 至 70 歲女性每日鈣質建議攝取量為 1,000 毫克，可透過牛奶、豆腐、小魚乾、黑芝麻等食物補充。",
+        section: "sec-care",
+        highlight: "hp-calcium"
       },
       {
-        title: "5. 伴侶支持與溝通",
-        tag: "陪伴支持",
-        html: `
-          <ul>
-            <li><strong>不把情緒「對號入座」：</strong>易怒/沉默常與荷爾蒙失調、睡眠不足有關，不是針對你。</li>
-            <li><strong>傾聽代替說教：</strong>先同理與陪伴，不急著給建議。</li>
-            <li><strong>主動分擔壓力：</strong>分擔家務與照顧責任，減輕多重負荷。</li>
-            <li><strong>尊重獨處時間：</strong>給對方安靜調節的空間。</li>
-          </ul>
-          <div class="key">重點：理解、陪伴、同理與支持，是更年期伴侶相處的核心。</div>`
+        q: "5. 依據教材建議，成年人每週應累積至少多少中等強度有氧運動？",
+        options: ["30 分鐘", "75 分鐘", "150 分鐘", "300 分鐘"],
+        answer: 2,
+        explain: "教材指出，成年人每週應累積至少 150 分鐘中等強度有氧運動，或 75 分鐘高強度有氧運動。可選擇快走、游泳、騎自行車等方式，並依身體狀況循序漸進。",
+        section: "sec-care",
+        highlight: "hp-aerobic"
       },
       {
-        title: "6. 實用數字小提醒",
-        tag: "快速記憶",
-        html: `
-          <ul>
-            <li>更年期常見年齡：45～55 歲；台灣停經中位數：約 50 歲。</li>
-            <li>肌力訓練：每週 2～3 次。</li>
-            <li>柔軟度訓練：每週 3～5 天，每天 1～3 次，每次約 30 秒。</li>
-            <li>凱格爾運動：收縮 10 秒、放鬆 10 秒，重複 20 次以上。</li>
-            <li>熱潮紅發作：深慢腹式呼吸、局部降溫、洋蔥式散熱。</li>
-          </ul>
-          <div class="key">重點：記住運動頻率與熱潮紅3步驟，實際生活中更好應用。</div>`
+        q: "6. 凱格爾運動（骨盆底肌運動）的建議做法，下列何者正確？",
+        options: ["用力憋氣收縮全身 30 秒，放鬆 5 秒", "收縮骨盆底肌肉 10 秒，放鬆 10 秒，重複 20 次以上", "只要每天憋尿來訓練就好", "越快越用力收縮越好，不需要放鬆"],
+        answer: 1,
+        explain: "正確做法是：想像忍住排尿或排氣的感覺，收縮骨盆底肌肉 10 秒，放鬆 10 秒，重複 20 次以上。應自然呼吸，避免用腹部/臀部/大腿代償，也不宜把反覆中斷排尿當日常訓練方式。",
+        section: "sec-care",
+        highlight: "hp-kegel"
+      },
+      {
+        q: "7. 咳嗽、打噴嚏或大笑時容易漏尿，最適合優先加強哪一種運動？",
+        options: ["骨盆底肌運動（凱格爾運動）", "高強度衝刺跑", "仰臥起坐衝刺 100 下", "長時間閉氣潛水"],
+        answer: 0,
+        explain: "咳嗽、打噴嚏、大笑或跳躍時漏尿是常見的壓力性尿失禁情況。應加強骨盆底肌運動（凱格爾運動），幫助強化骨盆底肌肉、改善漏尿情形。",
+        section: "sec-care",
+        highlight: "hp-leak"
+      },
+      {
+        q: "8. 下列哪一項最符合熱潮紅發作當下的正確因應方式？",
+        options: ["立刻喝冰水並劇烈運動逼自己流汗", "繼續待在悶熱環境，忍耐直到結束", "暫停活動到通風處、放鬆深呼吸、適度降溫並觀察記錄", "自行購買荷爾蒙藥物立即服用"],
+        answer: 2,
+        explain: "熱潮紅發作時可採取：暫停活動移至通風陰涼處、放鬆做深慢腹式呼吸、鬆開衣物補充涼開水適度降溫，並觀察記錄發作情形。若頻繁或嚴重影響生活，應就醫評估，不可自行購買或調整藥物。",
+        section: "sec-relief",
+        highlight: "hp-relief"
       }
     ];
-
-    const questions = [
-      { id: 1, text: "1. 更年期是因為疾病所致。", options: ["對", "錯"], answer: 1, review: 0, reviewLabel: "第1點：更年期是什麼",
-        explainCorrect: "答對了！更年期不是疾病，而是女性生命歷程中的自然生理階段。",
-        explainWrong: "答錯了。更年期不是疾病所致，而是卵巢功能逐漸下降、雌激素分泌減少造成的自然生理轉換。台灣女性停經中位數約 50 歲，停經前還會經歷「圍更年期」過渡期。" },
-      { id: 2, text: "2. 運動對於更年期來說具有好處。", options: ["對", "錯"], answer: 0, review: 3, reviewLabel: "第4點：更年期適合的運動",
-        explainCorrect: "答對了！規律運動對更年期女性有多方面好處。",
-        explainWrong: "答錯了。運動對更年期很有幫助：可改善心肺功能、維持骨質密度與肌力、控制體重、減少關節僵硬與尿失禁風險，並能減輕壓力焦慮、改善睡眠與生活品質。" },
-      { id: 3, text: "3. 出現更年期是因為雌激素減少的原因。", options: ["對", "錯"], answer: 0, review: 0, reviewLabel: "第1點：更年期是什麼",
-        explainCorrect: "答對了！雌激素減少是更年期症狀出現的重要原因。",
-        explainWrong: "答錯了。更年期主要與卵巢功能下降、雌激素分泌減少有關。雌激素影響全身多個系統，當濃度下降時，容易出現熱潮紅、睡眠問題、情緒變化、陰道乾澀與骨質流失等狀況。" },
-      { id: 4, text: "4. 更年期症狀有哪個？", options: ["A. 心悸", "B. 情緒不穩", "C. 失眠", "D. 以上皆是"], answer: 3, review: 1, reviewLabel: "第2點：常見症狀",
-        explainCorrect: "答對了！心悸、情緒不穩、失眠都是常見更年期症狀。",
-        explainWrong: "答錯了。正確答案是 D（以上皆是）。更年期常見症狀包括心悸、情緒不穩、失眠，也可能伴隨熱潮紅/夜間盜汗、焦慮憂鬱、陰道乾澀、頻尿、關節僵硬與疲倦等。" },
-      { id: 5, text: "5. 當伴侶出現更年期症狀日常相處與溝通的原則有哪個？", options: ["A. 傾聽代替說教", "B. 主動分擔壓力", "C. 尊重伴侶需要的獨處時間", "D. 以上皆是"], answer: 3, review: 4, reviewLabel: "第5點：伴侶支持與溝通",
-        explainCorrect: "答對了！這三項都是更年期伴侶相處的重要原則。",
-        explainWrong: "答錯了。正確答案是 D（以上皆是）。伴侶相處可採取：不把情緒對號入座、傾聽代替說教、主動分擔日常壓力、尊重對方需要獨處的時間，以理解與同理支持最重要。" },
-      { id: 6, text: "6. 更年期能做的運動有哪個？", options: ["A. 游泳", "B. 慢走", "C. 深蹲", "D. 以上皆是"], answer: 3, review: 3, reviewLabel: "第4點：更年期適合的運動",
-        explainCorrect: "答對了！游泳、慢走、深蹲都適合，可依體能狀況調整。",
-        explainWrong: "答錯了。正確答案是 D（以上皆是）。游泳與慢走屬於有氧運動（改善心肺、控制體重；游泳對關節負擔較小），深蹲屬於肌力訓練（增強肌力、維持骨質密度）。運動時應循序漸進並注意安全。" }
-    ];
-
-    let learnIndex = 0;
-    let maxUnlocked = 0; // highest unlocked point
-    let confirmed = Array(learnPoints.length).fill(false);
 
     let current = 0;
+    let score = 0;
     let answered = false;
-    let userAnswers = Array(questions.length).fill(null);
-
-    function showTab(tab){
-      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-      document.getElementById('tab-' + tab).classList.add('active');
-      const btn = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
-      if (btn) btn.classList.add('active');
-      window.scrollTo({top:0, behavior:'smooth'});
-      if (tab === 'learn') renderLearn();
-    }
-
-    function tryOpenQuiz(){
-      const allDone = confirmed.every(Boolean);
-      if (!allDone) {
-        showTab('learn');
-        const msg = document.getElementById('learnLockMsg');
-        msg.style.display = 'block';
-        msg.textContent = '請先完成 6 個重點的閱讀確認，才能進入自我測驗。';
-        return;
-      }
-      showTab('quiz');
-      renderQuestion();
-    }
-
-    function renderLearn(){
-      const p = learnPoints[learnIndex];
-      const total = learnPoints.length;
-      const doneCount = confirmed.filter(Boolean).length;
-      document.getElementById('learnProgressText').textContent = `閱讀進度：第 ${learnIndex + 1} / ${total} 點（已確認 ${doneCount} / ${total}）`;
-      document.getElementById('learnProgressFill').style.width = `${(doneCount/total)*100}%`;
-
-      const dots = document.getElementById('stepDots');
-      dots.innerHTML = '';
-      learnPoints.forEach((_, i) => {
-        const d = document.createElement('div');
-        d.className = 'dot' + (confirmed[i] ? ' done' : '') + (i === learnIndex ? ' current' : '');
-        d.textContent = i + 1;
-        d.title = `第 ${i+1} 點`;
-        d.style.cursor = (i <= maxUnlocked) ? 'pointer' : 'default';
-        d.onclick = () => { if (i <= maxUnlocked) { learnIndex = i; renderLearn(); } };
-        dots.appendChild(d);
-      });
-
-      document.getElementById('learnCard').innerHTML = `
-        <h3>${p.title} <span class="tag">${p.tag}</span></h3>
-        ${p.html}
-        ${confirmed[learnIndex] ? '<div class="mini-note" style="color:#1f7a55;font-weight:700;margin-top:12px;">✅ 本重點已確認閱讀</div>' : ''}
-      `;
-
-      const nav = document.getElementById('learnNav');
-      const isLast = learnIndex === total - 1;
-      const canGoPrev = learnIndex > 0;
-      const alreadyConfirmed = confirmed[learnIndex];
-      nav.innerHTML = `
-        <button class="btn secondary" onclick="prevLearn()" ${canGoPrev ? '' : 'disabled'}>上一點</button>
-        ${!alreadyConfirmed ? `<button class="btn" onclick="confirmRead()">${isLast ? '我已閱讀本重點，完成學習' : '我已閱讀本重點，前往下一點'}</button>` : ''}
-        ${alreadyConfirmed && !isLast ? `<button class="btn" onclick="nextLearn()">前往下一點</button>` : ''}
-        ${alreadyConfirmed && isLast ? `<button class="btn" onclick="tryOpenQuiz()">前往自我測驗</button>` : ''}
-      `;
-
-      const msg = document.getElementById('learnLockMsg');
-      if (msg.textContent && confirmed.every(Boolean)) {
-        msg.style.display = 'block';
-        msg.textContent = '全部重點已閱讀完成！現在可以進入自我測驗。';
-      } else if (msg.textContent && !confirmed.every(Boolean)) {
-        // keep message if it was set by tryOpenQuiz
-      } else {
-        msg.style.display = 'none';
-      }
-    }
-
-    function confirmRead(){
-      confirmed[learnIndex] = true;
-      if (learnIndex < learnPoints.length - 1) {
-        maxUnlocked = Math.max(maxUnlocked, learnIndex + 1);
-        learnIndex = learnIndex + 1;
-      } else {
-        maxUnlocked = Math.max(maxUnlocked, learnIndex);
-      }
-      renderLearn();
-      if (confirmed.every(Boolean)) {
-        const msg = document.getElementById('learnLockMsg');
-        msg.style.display = 'block';
-        msg.textContent = '全部重點已閱讀完成！現在可以進入自我測驗。';
-      }
-    }
-
-    function nextLearn(){
-      if (learnIndex < learnPoints.length - 1 && learnIndex < maxUnlocked) {
-        learnIndex++;
-        renderLearn();
-      }
-    }
-    function prevLearn(){
-      if (learnIndex > 0) { learnIndex--; renderLearn(); }
-    }
-    function goToLearnPoint(i){
-      if (i <= maxUnlocked || confirmed[i] || i === 0) { learnIndex = i; maxUnlocked = Math.max(maxUnlocked, i); renderLearn(); }
-      else { learnIndex = 0; renderLearn(); }
-    }
-
-    function startQuiz(){
-      const allDone = confirmed.every(Boolean);
-      if (!allDone) {
-        showTab('learn');
-        const msg = document.getElementById('learnLockMsg');
-        msg.style.display = 'block';
-        msg.textContent = '請先完成 6 個重點的閱讀確認，才能進入自我測驗。';
-        return;
-      }
-      restartQuiz();
-      showTab('quiz');
-    }
-
-    function restartQuiz(){
-      current = 0;
-      answered = false;
-      userAnswers = Array(questions.length).fill(null);
-      document.getElementById('nextBtn').style.display = 'none';
-      renderQuestion();
-      updateScoreMini();
-      updateResult();
-    }
+    let results = new Array(questions.length).fill(null); // true/false/null
+    let reviewMode = false;
 
     function renderQuestion(){
       const q = questions[current];
-      document.getElementById('progressText').textContent = `第 ${current + 1} 題 / 共 ${questions.length} 題`;
-      document.getElementById('questionText').textContent = q.text;
-      const box = document.getElementById('optionsBox');
+      document.getElementById('qProgress').textContent = `第 ${current+1} 題 / 共 ${questions.length} 題`;
+      document.getElementById('qScore').textContent = `目前得分：${score} / ${questions.length}`;
+      document.getElementById('qText').textContent = q.q;
+      const box = document.getElementById('qOptions');
       box.innerHTML = '';
-      q.options.forEach((opt, idx) => {
+      q.options.forEach((opt, i) => {
         const btn = document.createElement('button');
-        btn.className = 'option';
+        btn.className = 'opt';
         btn.textContent = opt;
-        btn.onclick = () => selectAnswer(idx);
+        btn.onclick = () => selectAnswer(i);
         box.appendChild(btn);
       });
-      const fb = document.getElementById('feedbackBox');
-      fb.className = 'feedback'; fb.style.display = 'none';
+      const fb = document.getElementById('qFeedback');
+      fb.className = 'feedback';
+      fb.style.display = 'none';
+      document.getElementById('fbActions').innerHTML = '';
       document.getElementById('nextBtn').style.display = 'none';
-      answered = userAnswers[current] !== null;
-      if (answered) showFeedback(userAnswers[current], false);
+      document.getElementById('qHint').textContent = '請先作答本題。';
+      answered = false;
     }
 
-    function selectAnswer(idx){
-      if (answered) return;
+    function selectAnswer(index){
+      if(answered) return;
       answered = true;
-      userAnswers[current] = idx;
-      showFeedback(idx, true);
-      updateScoreMini();
-    }
-
-    function showFeedback(idx){
       const q = questions[current];
-      const options = document.querySelectorAll('.option');
-      options.forEach((btn, i) => {
-        btn.disabled = true;
-        if (i === q.answer) btn.classList.add('correct');
-        if (i === idx && idx !== q.answer) btn.classList.add('wrong');
-      });
-      const fb = document.getElementById('feedbackBox');
-      const isCorrect = idx === q.answer;
-      fb.className = 'feedback show ' + (isCorrect ? 'ok' : 'bad');
+      const optionBtns = Array.from(document.querySelectorAll('#qOptions .opt'));
+      optionBtns.forEach((b,i)=>{ b.disabled = true; if(i===q.answer) b.classList.add('correct'); });
+      const fb = document.getElementById('qFeedback');
+      const fbTitle = document.getElementById('fbTitle');
+      const fbText = document.getElementById('fbText');
+      const fbActions = document.getElementById('fbActions');
       fb.style.display = 'block';
-      document.getElementById('fbTitle').textContent = isCorrect ? '✅ 回答正確' : '❌ 回答錯誤（可看詳解）';
-      document.getElementById('fbText').innerHTML = (isCorrect ? q.explainCorrect : q.explainWrong)
-        + `<div class="mini-note">建議複習：<button class="review-link" onclick="goReviewFromQuiz()">${q.reviewLabel}</button></div>`;
-      const nextBtn = document.getElementById('nextBtn');
-      nextBtn.style.display = 'inline-block';
-      nextBtn.textContent = current === questions.length - 1 ? '查看結果' : '下一題';
+
+      if(index === q.answer){
+        if(results[current] === null) { score++; results[current] = true; }
+        else if(results[current] === false) { /* no score on retry-correct */ results[current] = false; /* keep as wrong-first */ }
+        else { results[current] = true; }
+        fb.className = 'feedback show ok';
+        fbTitle.textContent = '✅ 答對了！';
+        fbText.innerHTML = q.explain;
+        fbActions.innerHTML = '';
+        document.getElementById('qHint').textContent = '做得很好，可以前往下一題。';
+      } else {
+        optionBtns[index].classList.add('wrong');
+        if(results[current] === null) results[current] = false;
+        fb.className = 'feedback show bad';
+        fbTitle.textContent = '❌ 答錯了，沒關係，一起回去看重點！';
+        let html = `<p style="margin:0 0 8px;"><strong>正確答案：</strong>${q.options[q.answer]}</p>`;
+        html += `<p style="margin:0 0 8px;"><strong>詳解：</strong>${q.explain}</p>`;
+        html += `<p style="margin:0;color:#8a2f2c;">建議先回到對應段落複習紅色重點，再回來重新作答。</p>`;
+        fbText.innerHTML = html;
+        fbActions.innerHTML = '';
+        if(q.section){
+          const reviewBtn = document.createElement('button');
+          reviewBtn.className = 'btn-sm btn-danger';
+          reviewBtn.textContent = '📖 回到重點段落複習';
+          reviewBtn.onclick = () => jumpToReview(q.section, q.highlight);
+          fbActions.appendChild(reviewBtn);
+        }
+        const retryBtn = document.createElement('button');
+        retryBtn.className = 'btn-sm btn-secondary';
+        retryBtn.textContent = '🔁 我看完了，重新作答本題';
+        retryBtn.onclick = retryCurrent;
+        fbActions.appendChild(retryBtn);
+        document.getElementById('qHint').textContent = '建議先複習重點，再重新作答本題。';
+      }
+      document.getElementById('qScore').textContent = `目前得分：${score} / ${questions.length}`;
+      document.getElementById('nextBtn').style.display = 'inline-block';
+      document.getElementById('nextBtn').textContent = (current < questions.length - 1) ? '下一題 →' : '查看結果 →';
     }
 
-    function goReviewFromQuiz(){
-      const q = questions[current];
-      maxUnlocked = Math.max(maxUnlocked, q.review);
-      learnIndex = q.review;
-      showTab('learn');
+    function retryCurrent(){
+      answered = false;
+      renderQuestion();
     }
 
     function nextQuestion(){
-      if (current < questions.length - 1) {
-        current++;
-        answered = userAnswers[current] !== null;
-        renderQuestion();
-      } else {
-        updateResult();
-        showTab('result');
-      }
-    }
-
-    function updateScoreMini(){
-      const done = userAnswers.filter(a => a !== null).length;
-      const correctSoFar = userAnswers.reduce((acc, a, i) => acc + (a === questions[i].answer ? 1 : 0), 0);
-      document.getElementById('scoreMini').textContent = `目前得分：${correctSoFar} / ${questions.length}（已作答 ${done} 題）`;
-    }
-
-    function updateResult(){
-      const done = userAnswers.filter(a => a !== null).length;
-      const correct = userAnswers.reduce((acc, a, i) => acc + (a === questions[i].answer ? 1 : 0), 0);
-      const resultScore = document.getElementById('resultScore');
-      const resultMsg = document.getElementById('resultMsg');
-      const detail = document.getElementById('resultDetail');
-      const summary = document.getElementById('postResultSummary');
-      if (done === 0) {
-        resultScore.textContent = '尚未完成測驗';
-        resultMsg.textContent = '請先完成 6 題測驗。';
-        detail.style.display = 'none';
-        summary.style.display = 'none';
+      if(!answered){
+        document.getElementById('qHint').textContent = '請先選擇一個答案喔。';
         return;
       }
-      resultScore.textContent = `你的得分：${correct} / ${questions.length}`;
-      let msg = '';
-      if (correct === 6) msg = '太棒了！你已掌握更年期健康重點。下方已幫你再整理一次重點。';
-      else if (correct >= 4) msg = '表現不錯！下方已幫你再整理一次重點，建議特別複習答錯的題目。';
-      else msg = '別擔心，下方已幫你再整理一次重點，建議複習後再測驗一次。';
-      resultMsg.textContent = done < questions.length ? `你已作答 ${done} 題，尚未完成全部題目。${msg}` : msg;
-
-      detail.style.display = 'block';
-      detail.innerHTML = '<strong>作答紀錄</strong><ul style="margin-top:8px;">' + questions.map((q, i) => {
-        const a = userAnswers[i];
-        if (a === null) return `<li>第 ${i+1} 題：未作答</li>`;
-        const ok = a === q.answer;
-        return `<li>第 ${i+1} 題：${ok ? '<span style="color:#1f8f5f;font-weight:700;">正確</span>' : '<span style="color:#d9534f;font-weight:700;">錯誤</span>'}　<button class="review-link" onclick="jumpToReview(${q.review})">回到重點複習</button></li>`;
-      }).join('') + '</ul>';
-
-      // Show summary only after quiz completed (all answered)
-      summary.style.display = (done === questions.length) ? 'block' : 'none';
+      if(current < questions.length - 1){
+        current++;
+        renderQuestion();
+        window.scrollTo({top:0, behavior:'smooth'});
+      } else {
+        renderResult();
+        showPage('result');
+      }
     }
 
-    function jumpToReview(pointIndex){
-      maxUnlocked = Math.max(maxUnlocked, pointIndex);
-      learnIndex = pointIndex;
-      showTab('learn');
+    function restartQuiz(){
+      current = 0; score = 0; answered = false; results = new Array(questions.length).fill(null);
+      renderQuestion();
+      document.getElementById('scoreBig').textContent = `0 / ${questions.length}`;
+      document.getElementById('resultMsg').textContent = '尚未完成測驗，快去挑戰看看吧！';
+      document.getElementById('resultDetail').style.display = 'none';
+      showPage('quiz');
+    }
+
+    function renderResult(){
+      document.getElementById('scoreBig').textContent = `${score} / ${questions.length}`;
+      const doneCount = results.filter(r => r !== null).length;
+      const msg = document.getElementById('resultMsg');
+      const detail = document.getElementById('resultDetail');
+      if(doneCount === 0){
+        msg.textContent = '尚未完成測驗，快去挑戰看看吧！';
+        detail.style.display = 'none';
+        return;
+      }
+      const percent = Math.round((score / questions.length) * 100);
+      if(doneCount < questions.length){
+        msg.textContent = `你目前完成 ${doneCount} / ${questions.length} 題，正確 ${score} 題（${percent}%）。可以繼續把題目做完喔！`;
+      } else if(percent === 100){
+        msg.textContent = '太棒了！全部答對，你已經掌握更年期健康的重要觀念！';
+      } else if(percent >= 75){
+        msg.textContent = `表現很不錯！正確率 ${percent}%。再複習一下紅色重點會更熟悉。`;
+      } else {
+        msg.textContent = `正確率 ${percent}%。別擔心，回到學習內容看紅色重點，再挑戰一次會更進步！`;
+      }
+      let html = '<strong>題目作答情形：</strong><ul>';
+      questions.forEach((q, i) => {
+        const r = results[i];
+        const mark = r === true ? '✅ 正確' : (r === false ? '❌ 答錯（建議複習）' : '⬜ 尚未作答');
+        const topic = q.q.replace(/^\d+\.\s*/, '').slice(0, 28) + '...';
+        html += `<li>${mark}：${topic}`;
+        if(r === false && q.section){
+          html += ` <a href="#" style="color:#c86b7a;font-weight:700;" onclick="jumpToReview('${q.section}','${q.highlight || ''}');return false;">看重點</a>`;
+        }
+        html += `</li>`;
+      });
+      html += '</ul>';
+      detail.innerHTML = html;
+      detail.style.display = 'block';
+    }
+
+    // ---------- Review jump + highlight ----------
+    function clearHighlights(){
+      document.querySelectorAll('.quiz-point.focused').forEach(el => el.classList.remove('focused'));
+    }
+    function hideReviewBanner(){
+      document.getElementById('reviewBanner').classList.remove('show');
+    }
+    function jumpToReview(sectionId, highlightId){
+      reviewMode = true;
+      showPage('learn');
+      clearHighlights();
+      const banner = document.getElementById('reviewBanner');
+      banner.classList.add('show');
+      document.getElementById('reviewBannerText').textContent = '已帶你回到相關重點，請看紅色標示處。複習完可點右下角「返回測驗繼續作答」。';
+      document.getElementById('backQuizBtn').classList.add('show');
+
+      setTimeout(() => {
+        let target = null;
+        if(highlightId) target = document.getElementById(highlightId);
+        if(!target && sectionId) target = document.getElementById(sectionId);
+        if(target){
+          target.scrollIntoView({behavior:'smooth', block:'center'});
+          if(highlightId && target.classList.contains('quiz-point')){
+            target.classList.add('focused');
+          }
+        }
+      }, 150);
+    }
+    function returnToQuiz(){
+      reviewMode = false;
+      document.getElementById('backQuizBtn').classList.remove('show');
+      hideReviewBanner();
+      showPage('quiz');
+      if(results[current] === false){
+        answered = false;
+        renderQuestion();
+        results[current] = false;
+      }
+      window.scrollTo({top:0, behavior:'smooth'});
     }
 
     // init
-    renderLearn();
     renderQuestion();
-    updateResult();
   </script>
 </body>
 </html>
